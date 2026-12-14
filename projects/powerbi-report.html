@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Power BI sales and commission report · Nicholas Kimber</title>
-<meta name="description" content="A Power BI semantic model and report on fictional sales data, with DAX measures and row-level security.">
+<meta name="description" content="A complete Power BI project in PBIP format: star-schema semantic model, 52 documented DAX measures, row-level security and a four-page report.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
@@ -31,11 +31,11 @@
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">&larr; All projects</a>
     <h1>Power BI sales and commission report</h1>
-    <p class="intro">A semantic model and report built on the reconciliation pipeline's fictional sample data, showing modeling, DAX and row-level security done well.</p>
+    <p class="intro">A complete Power BI project for a made-up industrial distributor, saved in Power BI's text-based PBIP format so every part of it can be reviewed in Git: a star-schema model, 52 documented DAX measures, row-level security and a four-page report.</p>
     <dl class="facts">
-      <div><dt>Tools</dt><dd>Power BI, DAX, Power Query, Parquet</dd></div>
+      <div><dt>Tools</dt><dd>Power BI, DAX, Power Query, TMDL, PBIR, Python, DuckDB</dd></div>
       <div><dt>My role</dt><dd>Sole designer and developer</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
+      <div><dt>Status</dt><dd>Model and report complete</dd></div>
     </dl>
   </div>
 </section>
@@ -43,25 +43,57 @@
 <article class="case">
   <div class="wrap">
 
-    <!-- TODO: fill this page from the Power BI project's README once it is finished -->
-    <div class="todo">TODO: this project is still being built. Fill in this page from its README when it's done.</div>
+    <p class="note">All data in this project is fictional. The CSVs come from the <a href="erp-crm-pipeline.html">ERP and CRM reconciliation pipeline</a>, built on a made-up distributor.</p>
 
     <h2>The problem</h2>
-    <p>Sales leaders want one view of revenue, gross profit and commission they don't have to reconcile by hand, and each rep should see only their own numbers.</p>
+    <p>Sales leaders want one view of revenue, margin, customers and commission they don't have to reconcile by hand. Reps should see only their own numbers, and payroll needs to know which commission is safe to pay.</p>
 
     <h2>Approach</h2>
+    <p>A star schema with two fact tables at different grains, invoice lines and sales orders, sharing four conformed dimensions: date, customer, product and sales rep. All relationships are single-direction, many-to-one. Keys and helper columns are hidden, implicit measures are off, and every measure has a description and a display folder, so the field list reads like a product, not a database.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Report page</th><th>What a sales manager gets from it</th></tr></thead>
+      <tbody>
+        <tr><td>Executive overview</td><td>Revenue YTD against the same days last year, rolling 12-month gross profit and margin, customers at risk, booked against invoiced</td></tr>
+        <tr><td>Trends and margin</td><td>Rolling 12-month revenue and profit, monthly against rolling margin, book-to-bill and a 3-month average</td></tr>
+        <tr><td>Customers</td><td>Active customers, top-10 concentration, revenue by state, a ranked table with YTD change, margin and days since last order</td></tr>
+        <tr><td>Rep commission</td><td>Commission YTD, ready to pay against on hold, clawback from credit memos, and a rep scorecard</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>DAX highlights</h2>
     <ul>
-      <li>A star schema on the pipeline's Parquet marts: fact tables for invoice lines and commission, dimensions for date, customer, part and rep.</li>
-      <li>DAX measures for revenue, gross profit, GP% and commission, with time intelligence for month and year comparisons.</li>
-      <li>Row-level security so each rep sees only their own accounts and commission.</li>
+      <li><strong>Honest year over year.</strong> The data stops on Nov 30, so last year to date stops on Nov 30 too. Otherwise every YTD comparison late in the year looks like a decline.</li>
+      <li><strong>Rolling 12 months that never show a partial year.</strong> They end at the last sale and stay blank until a full 12 months exist.</li>
+      <li><strong>Customers at risk.</strong> Bought in the last 12 months but not the last 90 days, using set logic.</li>
+      <li><strong>Commission at the right grain.</strong> Each rep has their own rate, so commission is summed rep by rep, not a total times an average rate. Credit memos claw back commission, and pay is split into ready and on hold by whether the rep matches the CRM roster.</li>
     </ul>
-    <div class="todo">TODO: confirm the model and measures against the finished project.</div>
+    <pre><code>Revenue PYTD =
+VAR LastSale = [Last Sale Date]
+VAR LastSalePriorYear = EDATE ( LastSale, -12 )
+RETURN
+    CALCULATE (
+        [Revenue],
+        DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ),
+        'Date'[Date] &lt;= LastSalePriorYear
+    )</code></pre>
+
+    <h2>Row-level security</h2>
+    <ul>
+      <li><strong>Sales Rep (own data):</strong> each rep sees only their own sales and orders, matched on their sign-in.</li>
+      <li><strong>Great Lakes Region:</strong> a regional manager's view.</li>
+    </ul>
 
     <h2>Results</h2>
-    <div class="todo">TODO: add three or four screenshots and a short note on the key measures.</div>
+    <p>Every report file is validated against Microsoft's published PBIR schemas, every field a visual uses is checked to exist in the model, and the model loads cleanly in Microsoft's own TMDL reader. The headline numbers are worked out independently from the CSVs with DuckDB, so the report cards can be checked against them after a refresh.</p>
+    <!-- TODO: open RidgelineSales.pbip in Power BI Desktop, refresh, check the cards against docs/expected-values.md, then add 3 or 4 screenshots in an /img folder -->
+    <div class="todo">TODO: refresh the report in Power BI Desktop, check the numbers, and add three or four screenshots here.</div>
 
     <h2>Code</h2>
-    <div class="todo">TODO: link the repository once it exists and is public.</div>
+    <p>Repository: <a href="https://github.com/Nicholas-BI/ridgeline-sales-powerbi">ridgeline-sales-powerbi on GitHub</a></p>
+    <!-- TODO: the repository is private. Make it public before you publish this site, or remove the link above. -->
+    <div class="todo">TODO: this repository is private, so the link only works for you until you make it public.</div>
 
   </div>
 </article>
