@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HubSpot portal audit · Nicholas Kimber</title>
-<meta name="description" content="A repeatable health check for a HubSpot CRM portal, built on fictional data.">
+<title>HubSpot CRM data quality audit · Nicholas Kimber</title>
+<meta name="description" content="A read-only audit tool that runs 23 data-quality checks on a HubSpot portal and writes a scored report with a fix for every problem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
@@ -30,12 +30,12 @@
 <section class="phead">
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">&larr; All projects</a>
-    <h1>HubSpot portal audit</h1>
-    <p class="intro">A repeatable health check for a HubSpot CRM portal: duplicates, missing properties, ownership gaps and data that has drifted from the ERP.</p>
+    <h1>HubSpot CRM data quality audit</h1>
+    <p class="intro">A read-only audit tool that pulls contacts, companies, deals, owners and pipelines from HubSpot, runs 23 data-quality checks, and writes a scored report with a fix for every problem it finds.</p>
     <dl class="facts">
-      <div><dt>Tools</dt><dd>HubSpot, Python, REST APIs</dd></div>
+      <div><dt>Tools</dt><dd>Python (standard library), HubSpot v3 API, pytest</dd></div>
       <div><dt>My role</dt><dd>Sole designer and developer</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
+      <div><dt>Status</dt><dd>Code and sample data complete</dd></div>
     </dl>
   </div>
 </section>
@@ -43,20 +43,75 @@
 <article class="case">
   <div class="wrap">
 
-    <!-- TODO: fill this page from the HubSpot audit project's README once it is finished -->
-    <div class="todo">TODO: this project is still being built. Fill in this page from its README when it's done.</div>
+    <p class="note">All data in this project is fictional. "Ashgrove Pump &amp; Valve" is a made-up seller of industrial pumps, generated from a fixed random seed, and company domains use the reserved .example domain.</p>
 
     <h2>The problem</h2>
-    <p>CRM portals pile up duplicates, empty required fields and records with no owner. Admins usually find out when a report or a workflow breaks.</p>
+    <p>A CRM decays quietly. Nobody decides to let it happen; it's the sum of small gaps:</p>
+    <ul>
+      <li>A rep leaves and their accounts keep pointing at a deactivated user, so nobody gets the follow-up tasks.</li>
+      <li>A deal sits in "Contract Sent" for two months and a close date from October still counts toward the forecast.</li>
+      <li>An import creates a second copy of a company, and its contacts and deals are split between the two.</li>
+      <li>Deals close won, but the contacts on them are still leads, so marketing keeps sending them prospect emails.</li>
+    </ul>
+    <p>A HubSpot admin needs to see all of these at once, ranked by what matters, with a clear next step for each, and to rerun the same checks after cleanup to show the improvement.</p>
 
     <h2>Approach</h2>
-    <div class="todo">TODO: describe how the audit reads the portal and which checks it runs.</div>
+    <ol class="steps">
+      <li><strong>Read</strong>Page through contacts, companies, deals, owners and pipelines with GET requests only.</li>
+      <li><strong>Snapshot</strong>Collect associations into one portal snapshot, collapsing the API's duplicate primary links.</li>
+      <li><strong>Check</strong>23 checks across uniqueness, completeness, validity, relationships, timeliness, ownership and lifecycle.</li>
+      <li><strong>Score</strong>Severity-weighted scores per check, per category and overall, graded A to D.</li>
+      <li><strong>Report</strong>An HTML report for people and CSV and JSON files for whoever does the cleanup.</li>
+    </ol>
+    <p>Some checks encode things you only learn by running HubSpot day to day:</p>
+    <ul>
+      <li><strong>Duplicates that get through have different emails.</strong> HubSpot already blocks exact-email duplicates, so the check matches on the person's name plus their company or email domain.</li>
+      <li><strong>Company domains are cleaned first,</strong> and names are matched with Inc., LLC and punctuation removed, to catch the record created without a domain.</li>
+      <li><strong>Closed deals owned by a departed rep are left alone,</strong> because that's history. Contacts, companies and open deals are flagged.</li>
+      <li><strong>Stale is measured per stage.</strong> Two weeks without activity is normal early on and a red flag at Contract Sent.</li>
+      <li><strong>Won and lost come from pipeline metadata,</strong> not stage names, so custom pipelines work too.</li>
+    </ul>
 
     <h2>Results</h2>
-    <div class="todo">TODO: add a sample audit report and what it found in the sample data.</div>
+    <p>The generator builds a clean portal, then plants 115 known problems across all 23 checks and writes an answer key. The tests prove each check finds exactly those records: no misses, no false alarms.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Category</th><th class="num">Score</th></tr></thead>
+      <tbody>
+        <tr><td>Uniqueness</td><td class="num">90.5</td></tr>
+        <tr><td>Completeness</td><td class="num">86.8</td></tr>
+        <tr><td>Validity</td><td class="num">92.6</td></tr>
+        <tr><td>Relationships</td><td class="num">91.1</td></tr>
+        <tr><td>Timeliness</td><td class="num">64.7</td></tr>
+        <tr><td>Ownership</td><td class="num">89.2</td></tr>
+        <tr><td>Lifecycle</td><td class="num">85.4</td></tr>
+        <tr><td><strong>Overall</strong></td><td class="num"><strong>86.5 (B)</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>On the sample portal (521 contacts, 208 companies, 252 deals) the audit takes 15 API calls and finds 115 issues. The report opens with a "Start here" list of the checks costing the most points: here, open deals with no recent activity, open deals past their close date and open deals with no owner. Every finding says why it matters and how to fix it, and the findings file has one row per record so cleanup can be split by owner.</p>
+    <!-- TODO: add a screenshot of the sample report (output/report.html) as an image in an /img folder -->
+    <div class="todo">TODO: add a screenshot of the sample report here.</div>
+
+    <h2>Design choices</h2>
+    <ul>
+      <li><strong>Read-only by design.</strong> It only issues GET requests and asks for read scopes. An audit should never be the thing that changes data.</li>
+      <li><strong>One client, two transports.</strong> A mock API serves the fixtures the way HubSpot's v3 API does, so the same paging and association code runs in mock and live mode. Tests run paging at a page size of 7 to prove nothing is lost between pages.</li>
+      <li><strong>A steep score on purpose.</strong> Each check loses 5 points for every 1% of its records that fail, and high-severity checks count three times. A plain "percent clean" score would put almost every portal at 98 and hide real problems.</li>
+      <li><strong>No dependencies.</strong> Python's standard library only; pytest is just for the 46 tests.</li>
+      <li><strong>CI-friendly.</strong> <code>--fail-under 85</code> exits non-zero when the score drops, so a scheduled job can alert when quality slips.</li>
+    </ul>
 
     <h2>Code</h2>
-    <div class="todo">TODO: link the repository once it exists and is public.</div>
+    <p>Repository: <a href="https://github.com/Nicholas-BI/hubspot-crm-data-quality-audit">hubspot-crm-data-quality-audit on GitHub</a></p>
+    <!-- TODO: the repository is private. Make it public before you publish this site, or remove the link above. -->
+    <div class="todo">TODO: this repository is private, so the link only works for you until you make it public.</div>
+    <pre><code>python -m hubspot_audit        # audit the mock portal, write output/
+python -m pytest               # 46 tests
+
+# a real portal, with a read-only private app token
+export HUBSPOT_ACCESS_TOKEN=...
+python -m hubspot_audit --live --portal-id 1234567 --out live-output</code></pre>
 
   </div>
 </article>
