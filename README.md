@@ -24,10 +24,10 @@ grep -rn "TODO" --include=*.html .
 Each placeholder shows on the page as a yellow `TODO` label so none slip through.
 
 - Contact: email, LinkedIn link, and a resume PDF (save it as `resume.pdf` and link it).
-- ERP and CRM pipeline page: two or three screenshots; make the `erp-crm-reconciliation-pipeline` repository public, or remove its link.
+- Screenshots for each code project (pipeline, HubSpot audit, Epicor toolkit, Power BI). For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
+- Make each project repository public, or remove its link: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
 - Integration case study: a few sentences in general terms, and check the five steps.
 - Backlog case study: what caused late orders and the changes you made.
-- Power BI, HubSpot audit and Epicor toolkit pages: fill in from each project when it's finished, or hide the cards on the home page until then.
 
 Keep employer data out: no screenshots of company systems, no customer, vendor or product names, and no figures beyond what's already on the resume.
 
