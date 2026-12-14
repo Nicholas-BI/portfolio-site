@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Epicor Kinetic toolkit · Nicholas Kimber</title>
-<meta name="description" content="Reusable patterns for working with Epicor Kinetic data: BAQ and OData extracts and checks.">
+<title>Epicor Kinetic reporting toolkit · Nicholas Kimber</title>
+<meta name="description" content="A Python toolkit that pulls manufacturing data from an Epicor Kinetic-style REST API into DuckDB and builds five plant reports.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
@@ -30,12 +30,12 @@
 <section class="phead">
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">&larr; All projects</a>
-    <h1>Epicor Kinetic toolkit</h1>
-    <p class="intro">Reusable pieces for working with Epicor Kinetic data: BAQ and OData patterns, extracts and checks that make ERP data changes safer.</p>
+    <h1>Epicor Kinetic reporting toolkit</h1>
+    <p class="intro">A working Python toolkit that pulls manufacturing data out of an Epicor Kinetic-style REST API, lands it in DuckDB, and builds the five reports a plant manager asks for first, ending in a one-page report that says where to look.</p>
     <dl class="facts">
-      <div><dt>Tools</dt><dd>Epicor Kinetic, BAQ, OData, Python, SQL</dd></div>
+      <div><dt>Tools</dt><dd>Python, requests, DuckDB, SQL, OData, pytest</dd></div>
       <div><dt>My role</dt><dd>Sole designer and developer</dd></div>
-      <div><dt>Status</dt><dd>In progress</dd></div>
+      <div><dt>Status</dt><dd>Code and sample data complete</dd></div>
     </dl>
   </div>
 </section>
@@ -43,20 +43,50 @@
 <article class="case">
   <div class="wrap">
 
-    <!-- TODO: fill this page from the Epicor toolkit project's README once it is finished -->
-    <div class="todo">TODO: this project is still being built. Fill in this page from its README when it's done.</div>
+    <p class="note">All data in this project is fictional. "Bramblewood Fabrication" is a made-up metal fabricator generated from a fixed random seed. The client follows the publicly documented shape of the Kinetic REST v2 API; the mock server is my own, not Epicor software, and no data, queries or code from any real company were used.</p>
 
     <h2>The problem</h2>
-    <p>Getting clean, repeatable data out of an ERP, and changing ERP data safely, takes the same patterns over and over. Writing them once saves time and mistakes.</p>
+    <p>Kinetic has the data for on-time delivery, job cost, WIP, inventory and labor reporting, but it is spread across a dozen tables, and the screens and canned reports answer one job or one order at a time. A plant manager wants the whole shop, trended, with the few things worth acting on pulled to the top. In practice that usually means someone exporting BAQs to Excel every Monday and rebuilding the same pivot tables.</p>
 
     <h2>Approach</h2>
-    <div class="todo">TODO: describe what the toolkit contains.</div>
+    <ol class="steps">
+      <li><strong>Extract</strong>14 sources through the REST API: business objects for master data, BAQs for transactions, with paging, retries and incremental loads.</li>
+      <li><strong>Land</strong>Each run's rows saved as raw JSON, so any number traces back to what the API returned.</li>
+      <li><strong>Model</strong>Staging views and report tables in plain SQL in DuckDB.</li>
+      <li><strong>Guard</strong>Five checks, such as shipments exceeding releases or labor not tying to job operations, stop the run before anything is published.</li>
+      <li><strong>Report</strong>CSV files and a self-contained HTML page with charts and tables.</li>
+    </ol>
+    <ul>
+      <li><strong>REST, not database access.</strong> Reading the SQL database directly isn't possible on Epicor's cloud, bypasses security and breaks on upgrades. The client is built for a slower, fussier API instead.</li>
+      <li><strong>Retries done properly.</strong> Rate-limit and server errors back off with jitter and honor Retry-After; other errors fail at once, because retrying a bad filter only makes things worse. The demo fails 5% of requests on purpose.</li>
+      <li><strong>Incremental loads with a lookback window.</strong> Labor and part transactions reload the last few days, which picks up late-posted and corrected rows without duplicates.</li>
+    </ul>
 
     <h2>Results</h2>
-    <div class="todo">TODO: add examples of what the toolkit makes easier.</div>
+    <p>The sample data has a handful of realistic problems planted in it. The reports surface them without being told where they are:</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Report</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>On-time delivery</td><td>92 to 94% until summer, down to 70% in August, recovered by October. The short-staffed weld cell is the common thread.</td></tr>
+        <tr><td>Labor efficiency</td><td>Weld is the one resource group under 90%. A new welder's learning curve is visible by employee.</td></tr>
+        <tr><td>Job cost variance</td><td>Jobs ran 6% over estimate, two thirds of it material price: steel rose and standards were never updated, so 16 parts are flagged to update their standard cost.</td></tr>
+        <tr><td>WIP aging</td><td>40 open jobs, about $54K of WIP. Four jobs worth $4.3K have had no labor in over 60 days.</td></tr>
+        <tr><td>Inventory turns</td><td>About 15.6 turns a year, with $15.6K of slow stock flagged by part.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The full demo runs in about three seconds against the local mock server. 40 tests cover paging, retries, auth failures, filter parsing, full and incremental loads, and the report numbers themselves, which are recomputed independently in Python and compared.</p>
+    <!-- TODO: add a screenshot of output/plant_report.html as an image in an /img folder -->
+    <div class="todo">TODO: add a screenshot of the plant report here.</div>
 
     <h2>Code</h2>
-    <div class="todo">TODO: link the repository once it exists and is public.</div>
+    <p>Repository: <a href="https://github.com/Nicholas-BI/epicor-kinetic-reporting-toolkit">epicor-kinetic-reporting-toolkit on GitHub</a></p>
+    <!-- TODO: the repository is private. Make it public before you publish this site, or remove the link above. -->
+    <div class="todo">TODO: this repository is private, so the link only works for you until you make it public.</div>
+    <pre><code>pip install -r requirements.txt
+make all                         # tests, then the demo
+python -m epicor_toolkit demo    # mock API, extract, warehouse, reports</code></pre>
 
   </div>
 </article>
