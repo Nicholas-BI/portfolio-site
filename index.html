@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Kimber · Systems analyst portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a systems analyst and Power BI developer. Visitors read a short introduction, browse project case studies on ERP and CRM data, reporting and process improvement, and find skills, certifications, work history and contact links. Clean white layout with a green stats band and a data-flow diagram, like a developer portfolio or online resume.">
+<meta name="description" content="Systems analyst and Power BI developer. ERP and CRM data integration, data quality and reporting people trust.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Nicholas Kimber</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>I turn messy ERP and CRM data into reporting people trust.</h1>
+      <p class="lede">Systems analyst and Power BI developer in Greater Cleveland. I build data platforms, integrations and reports for manufacturing and distribution, and I spent fifteen years on the shop floor and in production planning before that, so I know the people who use them.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See the projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <svg class="flow" viewBox="0 0 560 380" role="img" aria-labelledby="flowTitle">
+      <title id="flowTitle">ERP and CRM data flow into a pipeline that cleans, matches and checks it, then into trusted reports</title>
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/>
+        </marker>
+      </defs>
+      <rect class="box" x="10" y="50" width="160" height="84" rx="10"/>
+      <text class="t" x="28" y="86">ERP</text>
+      <text class="ts" x="28" y="110">orders, invoices, parts</text>
+      <rect class="box" x="10" y="246" width="160" height="84" rx="10"/>
+      <text class="t" x="28" y="282">CRM</text>
+      <text class="ts" x="28" y="306">companies, deals</text>
+
+      <path class="arr" d="M170,92 C190,92 190,130 204,130" marker-end="url(#ah)"/>
+      <path class="arr" d="M170,288 C190,288 190,250 204,250" marker-end="url(#ah)"/>
+
+      <rect class="core" x="210" y="60" width="150" height="260" rx="12"/>
+      <text class="tw" x="228" y="98">Pipeline</text>
+      <text class="tws" x="228" y="136">1  stage as text</text>
+      <text class="tws" x="228" y="162">2  clean and type</text>
+      <text class="tws" x="228" y="188">3  match records</text>
+      <text class="tws" x="228" y="214">4  build marts</text>
+      <text class="tws" x="228" y="240">5  run checks</text>
+      <text class="tws" x="228" y="296">stops if totals</text>
+      <text class="tws" x="228" y="312">don't tie out</text>
+
+      <path class="arr" d="M360,190 L394,190" marker-end="url(#ah)"/>
+
+      <rect class="box" x="400" y="40" width="150" height="300" rx="10"/>
+      <text class="t" x="418" y="76">Reports</text>
+      <text class="ts" x="418" y="98">sales, commission</text>
+      <circle class="flag" cx="424" cy="132" r="5"/>
+      <text class="ts" x="436" y="137">cleanup list</text>
+      <rect class="bar2" x="420" y="250" width="18" height="60" rx="2"/>
+      <rect class="bar" x="444" y="220" width="18" height="90" rx="2"/>
+      <rect class="bar2" x="468" y="235" width="18" height="75" rx="2"/>
+      <rect class="bar" x="492" y="190" width="18" height="120" rx="2"/>
+      <rect class="bar" x="516" y="170" width="18" height="140" rx="2"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" aria-label="Highlights">
+  <div class="wrap">
+    <div class="stats">
+      <div><div class="n">15 yrs</div><div class="l">in manufacturing operations before moving into systems</div></div>
+      <div><div class="n">~$10K</div><div class="l">a year in vendor costs removed by rebuilding an ERP/CRM integration</div></div>
+      <div><div class="n">~$30K</div><div class="l">a year in reporting services retired after a Power BI rebuild</div></div>
+      <div><div class="n">26%</div><div class="l">less late backlog, year over year, as a production coordinator</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="intro">Each project is rebuilt on made-up data or described in general terms, so no employer or customer data appears here.</p>
+    <div class="grid">
+      <a class="card" href="projects/erp-crm-pipeline.html">
+        <div class="status">Code and sample data</div>
+        <h3>ERP and CRM reconciliation pipeline</h3>
+        <p>Loads ERP and CRM extracts, matches customers and deals across both, flags every mismatch and publishes sales, reconciliation and commission tables. 16 data-quality rules, 34 tests.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Parquet</span></div>
+      </a>
+      <a class="card" href="projects/integration-rebuild.html">
+        <div class="status">Case study</div>
+        <h3>Replacing a faulty ERP/CRM integration</h3>
+        <p>Diagnosed mapping and sync problems in a third-party connector, then replaced it with an in-house data platform. Removed about $10K a year in vendor costs.</p>
+        <div class="tags"><span class="tag">Epicor</span><span class="tag">HubSpot</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+      </a>
+      <a class="card" href="projects/powerbi-report.html">
+        <div class="status wip">In progress</div>
+        <h3>Power BI sales and commission report</h3>
+        <p>A semantic model and report on the pipeline's sample data, with DAX measures and row-level security so each rep sees only their own numbers.</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">RLS</span></div>
+      </a>
+      <a class="card" href="projects/hubspot-audit.html">
+        <div class="status wip">In progress</div>
+        <h3>HubSpot portal audit</h3>
+        <p>A repeatable health check for a HubSpot CRM portal: duplicates, missing properties, ownership gaps and data that has drifted from the ERP.</p>
+        <div class="tags"><span class="tag">HubSpot</span><span class="tag">Python</span><span class="tag">REST APIs</span></div>
+      </a>
+      <a class="card" href="projects/epicor-toolkit.html">
+        <div class="status wip">In progress</div>
+        <h3>Epicor Kinetic toolkit</h3>
+        <p>Reusable pieces for working with Epicor Kinetic data: BAQ and OData patterns, extracts and checks that make ERP changes safer.</p>
+        <div class="tags"><span class="tag">Epicor Kinetic</span><span class="tag">BAQ</span><span class="tag">OData</span></div>
+      </a>
+      <a class="card" href="projects/backlog-reduction.html">
+        <div class="status">Case study</div>
+        <h3>Cutting late backlog by 26%</h3>
+        <p>As a production coordinator, used scheduling, prioritization and Lean methods to cut late orders by a quarter in one year.</p>
+        <div class="tags"><span class="tag">Lean</span><span class="tag">Six Sigma</span><span class="tag">Scheduling</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>I started as a CNC operator, grew into coordinating a 20-person operations team, and moved through production planning into building the reports my teams needed. Today I'm a systems analyst: I own the data platform that connects our ERP and CRM, build and maintain our Power BI reporting, and serve as HubSpot Super Admin.</p>
+    <p>What I care about is numbers people can act on without double-checking them. That means finding where two systems disagree, fixing it at the source where I can, and building checks that stop a bad number before anyone sees it.</p>
+    <p>Outside work I designed and built a complete turn-based RPG in Godot as a solo developer, playable from new game to credits.</p>
+  </div>
+</section>
+
+<section class="block" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Business intelligence</h3>
+        <ul><li class="tag">Power BI</li><li class="tag">DAX</li><li class="tag">Power Query</li><li class="tag">Semantic and dimensional modeling</li><li class="tag">Row-level security</li><li class="tag">Gateways and scheduled refresh</li></ul>
+      </div>
+      <div>
+        <h3>Data and automation</h3>
+        <ul><li class="tag">SQL</li><li class="tag">Python</li><li class="tag">DuckDB</li><li class="tag">Parquet</li><li class="tag">ETL / ELT</li><li class="tag">REST APIs</li><li class="tag">Git and GitHub</li></ul>
+      </div>
+      <div>
+        <h3>Enterprise systems</h3>
+        <ul><li class="tag">Epicor Kinetic</li><li class="tag">Application Studio</li><li class="tag">BAQ / OData</li><li class="tag">HubSpot CRM (Super Admin)</li><li class="tag">SAP</li><li class="tag">QAD</li></ul>
+      </div>
+      <div>
+        <h3>Process improvement</h3>
+        <ul><li class="tag">Lean</li><li class="tag">Six Sigma</li><li class="tag">Production planning</li><li class="tag">Scheduling</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="certifications">
+  <div class="wrap">
+    <h2>Certifications</h2>
+    <div class="certs">
+      <div class="cert"><strong>Microsoft Certified: Power BI Data Analyst Associate</strong><span>PL-300 · 2025</span></div>
+      <div class="cert"><strong>Six Sigma Green Belt</strong><span>2022</span></div>
+      <div class="cert"><strong>Lean Practitioner</strong><span>2023</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li><div class="when">Jul 2025 to now</div><div class="what"><strong>Systems Analyst</strong><span>Kaufman Container, Cleveland, OH. Data platform, ERP/CRM integration, Power BI reporting, HubSpot administration.</span></div></li>
+      <li><div class="when">Jun 2023 to Jul 2025</div><div class="what"><strong>Senior Production Coordinator</strong><span>Kaufman Container. Production planning and the first Power BI reports for operations.</span></div></li>
+      <li><div class="when">Mar 2022 to Apr 2023</div><div class="what"><strong>Production Coordinator</strong><span>Luxium Solutions (formerly Saint-Gobain), Hiram, OH. Late backlog down 26% year over year.</span></div></li>
+      <li><div class="when">Jun 2011 to Sep 2021</div><div class="what"><strong>Team Coordinator and Primary Operator</strong><span>Swagelok Company, Solon, OH. From CNC operator to coordinating a 20-person team.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block alt" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>Open to hybrid or remote roles in systems analysis, business intelligence and ERP/CRM data.</p>
+    <div class="contact">
+      <!-- TODO: replace with your email address -->
+      <span>Email: <span class="todo">TODO: your email</span></span>
+      <!-- TODO: replace with your LinkedIn URL -->
+      <span>LinkedIn: <span class="todo">TODO: your LinkedIn link</span></span>
+      <a href="https://github.com/Nicholas-BI">GitHub</a>
+      <!-- TODO: add a PDF of your resume as resume.pdf and link it here -->
+      <span class="todo">TODO: resume PDF link</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nicholas Kimber · Greater Cleveland, OH</span>
+    <span>All project data on this site is fictional or described in general terms.</span>
+  </div>
+</footer>
+
+</body>
+</html>

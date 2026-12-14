@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replacing a faulty ERP/CRM integration · Nicholas Kimber</title>
+<meta name="description" content="Case study: diagnosing and replacing a third-party ERP to CRM integration with an in-house data platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nicholas Kimber</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#projects">&larr; All projects</a>
+    <h1>Replacing a faulty ERP/CRM integration</h1>
+    <p class="intro">A third-party connector between the ERP and the CRM was mapping and syncing data wrong. I replaced it with an in-house data platform and removed about $10K a year in vendor costs.</p>
+    <dl class="facts">
+      <div><dt>Tools</dt><dd>Epicor Kinetic, HubSpot, Python, SQL, DuckDB, Parquet, Power BI</dd></div>
+      <div><dt>My role</dt><dd>Systems analyst: diagnosis, design, build and support</dd></div>
+      <div><dt>Status</dt><dd>In production at my current employer</dd></div>
+    </dl>
+  </div>
+</section>
+
+<article class="case">
+  <div class="wrap">
+
+    <p class="note">This case is described in general terms. It shows no company data, screenshots of company systems, or customer, vendor or product names.</p>
+
+    <h2>The problem</h2>
+    <p>Sales worked in the CRM and operations and finance worked in the ERP, joined by a paid third-party integration. Records were mapped to the wrong fields or failed to sync, so the CRM drifted out of step with the ERP and reporting built on either side couldn't be trusted.</p>
+    <!-- TODO: in 2 or 3 sentences, describe what was going wrong in general terms (for example, which kinds of records failed to sync, and what that caused for sales or finance) -->
+    <div class="todo">TODO: two or three sentences on what was going wrong, in general terms.</div>
+
+    <h2>Approach</h2>
+    <ol class="steps">
+      <li><strong>Diagnose</strong>Traced the mapping and sync failures back to how the connector handled the data.</li>
+      <li><strong>Extract</strong>Pull ERP and CRM data on a schedule with Python and SQL.</li>
+      <li><strong>Validate</strong>Data-quality checks and historical ERP snapshots catch discrepancies and lost values.</li>
+      <li><strong>Sync</strong>Push the corrected data to the CRM with clear mapping rules.</li>
+      <li><strong>Report</strong>Validated datasets feed Power BI and recurring business reporting.</li>
+    </ol>
+    <!-- TODO: correct the five steps above so they match what you actually built -->
+    <div class="todo">TODO: check the five steps above against what you built, and adjust.</div>
+
+    <h2>Results</h2>
+    <ul>
+      <li>Retired the third-party integration, removing about $10K a year in vendor costs.</li>
+      <li>One validated data platform now feeds Power BI and recurring reporting for sales, finance and operations.</li>
+      <li>Historical snapshots made it possible to investigate discrepancies and recover lost customer-address data.</li>
+    </ul>
+    <!-- TODO: add any other result you can share in general terms (hours saved, fewer sync errors) -->
+    <div class="todo">TODO: add one more result if you can share it, such as hours saved each month.</div>
+
+    <h2>Related</h2>
+    <p>The <a href="erp-crm-pipeline.html">ERP and CRM reconciliation pipeline</a> rebuilds the same ideas on made-up data, with code you can run.</p>
+
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nicholas Kimber · Greater Cleveland, OH</span>
+    <span>All project data on this site is fictional or described in general terms.</span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI sales and commission report · Nicholas Kimber</title>
+<meta name="description" content="A Power BI semantic model and report on fictional sales data, with DAX measures and row-level security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Nicholas Kimber</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="phead">
+  <div class="wrap">
+    <a class="crumb" href="../index.html#projects">&larr; All projects</a>
+    <h1>Power BI sales and commission report</h1>
+    <p class="intro">A semantic model and report built on the reconciliation pipeline's fictional sample data, showing modeling, DAX and row-level security done well.</p>
+    <dl class="facts">
+      <div><dt>Tools</dt><dd>Power BI, DAX, Power Query, Parquet</dd></div>
+      <div><dt>My role</dt><dd>Sole designer and developer</dd></div>
+      <div><dt>Status</dt><dd>In progress</dd></div>
+    </dl>
+  </div>
+</section>
+
+<article class="case">
+  <div class="wrap">
+
+    <!-- TODO: fill this page from the Power BI project's README once it is finished -->
+    <div class="todo">TODO: this project is still being built. Fill in this page from its README when it's done.</div>
+
+    <h2>The problem</h2>
+    <p>Sales leaders want one view of revenue, gross profit and commission they don't have to reconcile by hand, and each rep should see only their own numbers.</p>
+
+    <h2>Approach</h2>
+    <ul>
+      <li>A star schema on the pipeline's Parquet marts: fact tables for invoice lines and commission, dimensions for date, customer, part and rep.</li>
+      <li>DAX measures for revenue, gross profit, GP% and commission, with time intelligence for month and year comparisons.</li>
+      <li>Row-level security so each rep sees only their own accounts and commission.</li>
+    </ul>
+    <div class="todo">TODO: confirm the model and measures against the finished project.</div>
+
+    <h2>Results</h2>
+    <div class="todo">TODO: add three or four screenshots and a short note on the key measures.</div>
+
+    <h2>Code</h2>
+    <div class="todo">TODO: link the repository once it exists and is public.</div>
+
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Nicholas Kimber · Greater Cleveland, OH</span>
+    <span>All project data on this site is fictional or described in general terms.</span>
+  </div>
+</footer>
+
+</body>
+</html>
