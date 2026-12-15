@@ -16,7 +16,7 @@ css/site.css               all styles (light and dark mode)
 ## Before you publish
 
 - Make each project repository public, or its link on the site won't open for visitors: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
-- Optional extras for later: screenshots on the project pages (save them in `img/` with these names, and a missing one is simply skipped: `pipeline-dq-report.png`, `hubspot-audit-report.png`, `epicor-plant-report.png`, `powerbi-overview.png`, `powerbi-trends.png`, `powerbi-customers.png`, `powerbi-commission.png`), a `resume.pdf` linked from the contact section, and more detail on the integration and backlog case studies. For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
+- Screenshots on the project pages (save them in `img/` with these names, and a missing one is simply skipped: `pipeline-dq-report.png`, `hubspot-audit-report.png`, `epicor-plant-report.png`, `powerbi-overview.png`, `powerbi-trends.png`, `powerbi-customers.png`, `powerbi-commission.png`). For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
 
 Keep employer data out: no screenshots of company systems, no customer, vendor or product names, and no figures beyond what's already on the resume.
 
