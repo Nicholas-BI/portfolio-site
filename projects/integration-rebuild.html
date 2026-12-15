@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Replacing a faulty ERP/CRM integration · Nicholas Kimber</title>
-<meta name="description" content="Case study: diagnosing and replacing a third-party ERP to CRM integration with an in-house data platform.">
+<meta name="description" content="Case study: diagnosing a generic third-party ERP to CRM integration and replacing it with a purpose-built data platform.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
@@ -31,11 +31,11 @@
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">&larr; All projects</a>
     <h1>Replacing a faulty ERP/CRM integration</h1>
-    <p class="intro">A third-party connector between the ERP and the CRM was mapping and syncing data wrong. I replaced it with an in-house data platform and removed about $10K a year in vendor costs.</p>
+    <p class="intro">A third-party connector between the ERP and the CRM had been mismatching records from the start. It was replaced with a purpose-built data platform, removing about $10K a year in vendor costs.</p>
     <dl class="facts">
       <div><dt>Tools</dt><dd>Epicor Kinetic, HubSpot, Python, SQL, DuckDB, Parquet, Power BI</dd></div>
-      <div><dt>My role</dt><dd>Systems analyst: diagnosis, design, build and support</dd></div>
-      <div><dt>Status</dt><dd>In production at my current employer</dd></div>
+      <div><dt>Role</dt><dd>Systems analyst: diagnosis, design, build and support</dd></div>
+      <div><dt>Status</dt><dd>In production at current employer</dd></div>
     </dl>
   </div>
 </section>
@@ -43,15 +43,17 @@
 <article class="case">
   <div class="wrap">
 
-    <p class="note">This case is described in general terms. It shows no company data, screenshots of company systems, or customer, vendor or product names.</p>
+    <p class="note">This case is described in general terms. It shows no company data, screenshots of company systems or customer names, and the integration vendor isn't named.</p>
 
     <h2>The problem</h2>
-    <p>Sales worked in the CRM and operations and finance worked in the ERP, joined by a paid third-party integration. The integration had data-mapping and sync problems, so the two systems didn't agree and reporting built on either side couldn't be trusted.</p>
+    <p>Sales worked in the CRM, and operations and finance worked in the ERP, joined by a paid third-party integration. Sales reps were matched correctly, but sales coordinators weren't: the integration compared a coordinator's numeric ID in one system directly against a name in the other, so those records never matched, from the first day.</p>
+    <p>The integration's setup also referred to Salesforce throughout, though the company ran HubSpot. It was a one-size-fits-all template, not a build for this company's systems.</p>
 
     <h2>Approach</h2>
     <ol class="steps">
-      <li><strong>Diagnose</strong>Found and fixed the data-mapping and sync problems in the existing integration.</li>
-      <li><strong>Build</strong>An automated data platform connecting Epicor and HubSpot with Python, SQL, DuckDB and Parquet.</li>
+      <li><strong>Diagnose</strong>Traced the bad matches to the coordinator mapping, where IDs were being compared with names, while rep matching worked.</li>
+      <li><strong>Replace</strong>Swapped the generic template for a purpose-built connection between Epicor and HubSpot.</li>
+      <li><strong>Build</strong>An automated data platform using Python, SQL, DuckDB and Parquet.</li>
       <li><strong>Validate</strong>Data-quality checks and historical ERP snapshots catch discrepancies and lost values.</li>
       <li><strong>Report</strong>Validated datasets feed Power BI and recurring business reporting.</li>
     </ol>

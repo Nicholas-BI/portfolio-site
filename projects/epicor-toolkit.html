@@ -34,7 +34,7 @@
     <p class="intro">A working Python toolkit that pulls manufacturing data out of an Epicor Kinetic-style REST API, lands it in DuckDB, and builds the five reports a plant manager asks for first, ending in a one-page report that says where to look.</p>
     <dl class="facts">
       <div><dt>Tools</dt><dd>Python, requests, DuckDB, SQL, OData, pytest</dd></div>
-      <div><dt>My role</dt><dd>Sole designer and developer</dd></div>
+      <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
       <div><dt>Status</dt><dd>Code and sample data complete</dd></div>
     </dl>
   </div>
@@ -46,7 +46,7 @@
       <figure class="shot"><img src="../img/epicor-plant-report.png" alt="Plant report built from the Epicor toolkit warehouse" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>The self-contained plant report the demo writes.</figcaption></figure>
     </div>
 
-    <p class="note">All data in this project is fictional. "Bramblewood Fabrication" is a made-up metal fabricator generated from a fixed random seed. The client follows the publicly documented shape of the Kinetic REST v2 API; the mock server is my own, not Epicor software, and no data, queries or code from any real company were used.</p>
+    <p class="note">All data in this project is fictional. "Bramblewood Fabrication" is a made-up metal fabricator generated from a fixed random seed. The client follows the publicly documented shape of the Kinetic REST v2 API; the mock server is original work, not Epicor software, and no data, queries or code from any real company were used.</p>
 
     <h2>The problem</h2>
     <p>Kinetic has the data for on-time delivery, job cost, WIP, inventory and labor reporting, but it is spread across a dozen tables, and the screens and canned reports answer one job or one order at a time. A plant manager wants the whole shop, trended, with the few things worth acting on pulled to the top. In practice that usually means someone exporting BAQs to Excel every Monday and rebuilding the same pivot tables.</p>
