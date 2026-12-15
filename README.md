@@ -23,7 +23,7 @@ grep -rn "TODO" --include=*.html .
 
 Each placeholder shows on the page as a yellow `TODO` label so none slip through.
 
-- Contact: email, LinkedIn link, and a resume PDF (save it as `resume.pdf` and link it).
+- Contact: a resume PDF (save it as `resume.pdf` and link it).
 - Screenshots for each code project (pipeline, HubSpot audit, Epicor toolkit, Power BI). For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
 - Make each project repository public, or remove its link: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
 - Integration case study: a few sentences in general terms, and check the five steps.
