@@ -90,8 +90,6 @@
     </table>
     </div>
     <p>On the sample portal (521 contacts, 208 companies, 252 deals) the audit takes 15 API calls and finds 115 issues. The report opens with a "Start here" list of the checks costing the most points: here, open deals with no recent activity, open deals past their close date and open deals with no owner. Every finding says why it matters and how to fix it, and the findings file has one row per record so cleanup can be split by owner.</p>
-    <!-- TODO: add a screenshot of the sample report (output/report.html) as an image in an /img folder -->
-    <div class="todo">TODO: add a screenshot of the sample report here.</div>
 
     <h2>Design choices</h2>
     <ul>
@@ -104,8 +102,6 @@
 
     <h2>Code</h2>
     <p>Repository: <a href="https://github.com/Nicholas-BI/hubspot-crm-data-quality-audit">hubspot-crm-data-quality-audit on GitHub</a></p>
-    <!-- TODO: the repository is private. Make it public before you publish this site, or remove the link above. -->
-    <div class="todo">TODO: this repository is private, so the link only works for you until you make it public.</div>
     <pre><code>python -m hubspot_audit        # audit the mock portal, write output/
 python -m pytest               # 46 tests
 

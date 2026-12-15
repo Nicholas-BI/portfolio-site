@@ -46,20 +46,15 @@
     <p class="note">This case is described in general terms. It shows no company data, screenshots of company systems, or customer, vendor or product names.</p>
 
     <h2>The problem</h2>
-    <p>Sales worked in the CRM and operations and finance worked in the ERP, joined by a paid third-party integration. Records were mapped to the wrong fields or failed to sync, so the CRM drifted out of step with the ERP and reporting built on either side couldn't be trusted.</p>
-    <!-- TODO: in 2 or 3 sentences, describe what was going wrong in general terms (for example, which kinds of records failed to sync, and what that caused for sales or finance) -->
-    <div class="todo">TODO: two or three sentences on what was going wrong, in general terms.</div>
+    <p>Sales worked in the CRM and operations and finance worked in the ERP, joined by a paid third-party integration. The integration had data-mapping and sync problems, so the two systems didn't agree and reporting built on either side couldn't be trusted.</p>
 
     <h2>Approach</h2>
     <ol class="steps">
-      <li><strong>Diagnose</strong>Traced the mapping and sync failures back to how the connector handled the data.</li>
-      <li><strong>Extract</strong>Pull ERP and CRM data on a schedule with Python and SQL.</li>
+      <li><strong>Diagnose</strong>Found and fixed the data-mapping and sync problems in the existing integration.</li>
+      <li><strong>Build</strong>An automated data platform connecting Epicor and HubSpot with Python, SQL, DuckDB and Parquet.</li>
       <li><strong>Validate</strong>Data-quality checks and historical ERP snapshots catch discrepancies and lost values.</li>
-      <li><strong>Sync</strong>Push the corrected data to the CRM with clear mapping rules.</li>
       <li><strong>Report</strong>Validated datasets feed Power BI and recurring business reporting.</li>
     </ol>
-    <!-- TODO: correct the five steps above so they match what you actually built -->
-    <div class="todo">TODO: check the five steps above against what you built, and adjust.</div>
 
     <h2>Results</h2>
     <ul>
@@ -67,8 +62,6 @@
       <li>One validated data platform now feeds Power BI and recurring reporting for sales, finance and operations.</li>
       <li>Historical snapshots made it possible to investigate discrepancies and recover lost customer-address data.</li>
     </ul>
-    <!-- TODO: add any other result you can share in general terms (hours saved, fewer sync errors) -->
-    <div class="todo">TODO: add one more result if you can share it, such as hours saved each month.</div>
 
     <h2>Related</h2>
     <p>The <a href="erp-crm-pipeline.html">ERP and CRM reconciliation pipeline</a> rebuilds the same ideas on made-up data, with code you can run.</p>

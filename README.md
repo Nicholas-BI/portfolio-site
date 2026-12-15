@@ -15,19 +15,8 @@ css/site.css               all styles (light and dark mode)
 
 ## Before you publish
 
-Search for every placeholder and replace or remove it:
-
-```bash
-grep -rn "TODO" --include=*.html .
-```
-
-Each placeholder shows on the page as a yellow `TODO` label so none slip through.
-
-- Contact: a resume PDF (save it as `resume.pdf` and link it).
-- Screenshots for each code project (pipeline, HubSpot audit, Epicor toolkit, Power BI). For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
-- Make each project repository public, or remove its link: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
-- Integration case study: a few sentences in general terms, and check the five steps.
-- Backlog case study: what caused late orders and the changes you made.
+- Make each project repository public, or its link on the site won't open for visitors: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
+- Optional extras for later: screenshots on each project page (put images in an `img/` folder), a `resume.pdf` linked from the contact section, and more detail on the integration and backlog case studies. For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
 
 Keep employer data out: no screenshots of company systems, no customer, vendor or product names, and no figures beyond what's already on the resume.
 
