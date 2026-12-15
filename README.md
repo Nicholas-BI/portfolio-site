@@ -1,29 +1,35 @@
 # Portfolio site
 
-Personal portfolio for Nicholas Kimber: systems analyst and Power BI developer.
+Portfolio of Nicholas Kimber, systems analyst and Power BI developer: ERP and CRM data integration, data quality and reporting for manufacturing and distribution.
 
-Plain HTML and CSS with no build step. Open `index.html` in a browser to see it.
+**Live site:** https://nicholas-bi.github.io/portfolio-site/
 
-## Layout
+## Projects
+
+| Project | Write-up | Code |
+|---|---|---|
+| ERP and CRM reconciliation pipeline | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/erp-crm-pipeline.html) | [Repository](https://github.com/Nicholas-BI/erp-crm-reconciliation-pipeline) |
+| HubSpot CRM data quality audit | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/hubspot-audit.html) | [Repository](https://github.com/Nicholas-BI/hubspot-crm-data-quality-audit) |
+| Epicor Kinetic reporting toolkit | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/epicor-toolkit.html) | [Repository](https://github.com/Nicholas-BI/epicor-kinetic-reporting-toolkit) |
+| Ridgeline Sales Power BI report | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/powerbi-report.html) | [Repository](https://github.com/Nicholas-BI/ridgeline-sales-powerbi) |
+| Replacing a faulty ERP/CRM integration | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/integration-rebuild.html) | Described in general terms |
+| Cutting late backlog by 26% | [Case study](https://nicholas-bi.github.io/portfolio-site/projects/backlog-reduction.html) | Described in general terms |
+
+All project data is fictional, or described in general terms with no employer data.
+
+## About the site
+
+Plain HTML and CSS with no build step, served by GitHub Pages from the `main` branch. Open `index.html` in a browser to view it locally.
 
 ```
-index.html                 home: headline, projects, about, skills, certifications, experience, contact
-projects/*.html            one page per project
-css/site.css               all styles (light and dark mode)
-.nojekyll                  tells GitHub Pages to serve the files as they are
+index.html          home: headline, projects, about, skills, certifications, experience, contact
+projects/*.html     one page per project
+css/site.css        all styles (light and dark mode)
+img/                project screenshots
+resume.pdf          resume, linked from the contact section
+.nojekyll           tells GitHub Pages to serve the files as they are
 ```
 
-## Before you publish
+## Content rules
 
-- Make each project repository public, or its link on the site won't open for visitors: `erp-crm-reconciliation-pipeline`, `hubspot-crm-data-quality-audit`, `epicor-kinetic-reporting-toolkit`, `ridgeline-sales-powerbi`.
-- Screenshots on the project pages (save them in `img/` with these names, and a missing one is simply skipped: `pipeline-dq-report.png`, `hubspot-audit-report.png`, `epicor-plant-report.png`, `powerbi-overview.png`, `powerbi-trends.png`, `powerbi-customers.png`, `powerbi-commission.png`). For Power BI, refresh it in Power BI Desktop first and check the numbers against `docs/expected-values.md` in that repo.
-
-Keep employer data out: no screenshots of company systems, no customer, vendor or product names, and no figures beyond what's already on the resume.
-
-## Publish on GitHub Pages
-
-1. Make this repository public (Settings > General > Danger Zone > Change visibility). GitHub Pages on a free account needs a public repository.
-2. Settings > Pages > Build and deployment: Source "Deploy from a branch", branch `main`, folder `/ (root)`. Save.
-3. The site appears at `https://<your-username>.github.io/<repository-name>/` within a minute or two.
-
-To use a shorter address, name the repository `<your-username>.github.io`.
+Keep employer data out: no screenshots of company systems, no customer, vendor or product names, and no figures beyond what is already on the resume.
