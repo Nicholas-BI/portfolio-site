@@ -6,12 +6,15 @@ It writes index.html, projects/*.html, 404.html and sitemap.xml. The written
 HTML is committed, so GitHub Pages serves plain files with no build step.
 Each project's long-form text lives in content/projects/<slug>.html.
 """
+import hashlib
 from datetime import date
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://nicholas-bi.github.io/portfolio-site/"
+# Changes whenever the stylesheet changes, so browsers never use a stale cached copy.
+CSS_VERSION = hashlib.sha256((ROOT / "css" / "site.css").read_bytes()).hexdigest()[:8]
 NAME = "Nicholas Kimber"
 ROLE = "Systems Analyst · Power BI Developer"
 EMAIL = "nicholasscottkimber@gmail.com"
@@ -146,7 +149,7 @@ def head(title, desc, prefix, path, og_type="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
-<link rel="stylesheet" href="{prefix}css/site.css">
+<link rel="stylesheet" href="{prefix}css/site.css?v={CSS_VERSION}">
 """
 
 
