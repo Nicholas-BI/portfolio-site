@@ -1,0 +1,24 @@
+    <p class="note">This case is described in general terms. It shows no company data, screenshots of company systems or customer names, and the integration vendor isn't named.</p>
+
+    <h2>The problem</h2>
+    <p>Sales worked in the CRM, and operations and finance worked in the ERP, joined by a paid third-party integration. Sales reps were matched correctly, but sales coordinators weren't: the integration compared a coordinator's numeric ID in one system directly against a name in the other, so those records never matched, from the first day.</p>
+    <p>The integration's setup also referred to Salesforce throughout, though the company ran HubSpot. It was a one-size-fits-all template, not a build for this company's systems.</p>
+
+    <h2>Approach</h2>
+    <ol class="steps">
+      <li><strong>Diagnose</strong>Traced the bad matches to the coordinator mapping, where IDs were being compared with names, while rep matching worked.</li>
+      <li><strong>Replace</strong>Swapped the generic template for a purpose-built connection between Epicor and HubSpot.</li>
+      <li><strong>Build</strong>An automated data platform using Python, SQL, DuckDB and Parquet.</li>
+      <li><strong>Validate</strong>Data-quality checks and historical ERP snapshots catch discrepancies and lost values.</li>
+      <li><strong>Report</strong>Validated datasets feed Power BI and recurring business reporting.</li>
+    </ol>
+
+    <h2>Results</h2>
+    <ul>
+      <li>Retired the third-party integration, removing about $10K a year in vendor costs.</li>
+      <li>One validated data platform now feeds Power BI and recurring reporting for sales, finance and operations.</li>
+      <li>Historical snapshots made it possible to investigate discrepancies and recover lost customer-address data.</li>
+    </ul>
+
+    <h2>Related</h2>
+    <p>The <a href="erp-crm-pipeline.html">ERP and CRM reconciliation pipeline</a> rebuilds the same ideas on made-up data, with code you can run.</p>

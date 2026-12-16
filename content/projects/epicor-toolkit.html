@@ -1,0 +1,34 @@
+    <p class="note">All data in this project is fictional. "Bramblewood Fabrication" is a made-up metal fabricator generated from a fixed random seed. The client follows the publicly documented shape of the Kinetic REST v2 API; the mock server is original work, not Epicor software, and no data, queries or code from any real company were used.</p>
+
+    <h2>The problem</h2>
+    <p>Kinetic has the data for on-time delivery, job cost, WIP, inventory and labor reporting, but it is spread across a dozen tables, and the screens and canned reports answer one job or one order at a time. A plant manager wants the whole shop, trended, with the few things worth acting on pulled to the top. In practice that usually means someone exporting BAQs to Excel every Monday and rebuilding the same pivot tables.</p>
+
+    <h2>Approach</h2>
+    <ol class="steps">
+      <li><strong>Extract</strong>14 sources through the REST API: business objects for master data, BAQs for transactions, with paging, retries and incremental loads.</li>
+      <li><strong>Land</strong>Each run's rows saved as raw JSON, so any number traces back to what the API returned.</li>
+      <li><strong>Model</strong>Staging views and report tables in plain SQL in DuckDB.</li>
+      <li><strong>Guard</strong>Five checks, such as shipments exceeding releases or labor not tying to job operations, stop the run before anything is published.</li>
+      <li><strong>Report</strong>CSV files and a self-contained HTML page with charts and tables.</li>
+    </ol>
+    <ul>
+      <li><strong>REST, not database access.</strong> Reading the SQL database directly isn't possible on Epicor's cloud, bypasses security and breaks on upgrades. The client is built for a slower, fussier API instead.</li>
+      <li><strong>Retries done properly.</strong> Rate-limit and server errors back off with jitter and honor Retry-After; other errors fail at once, because retrying a bad filter only makes things worse. The demo fails 5% of requests on purpose.</li>
+      <li><strong>Incremental loads with a lookback window.</strong> Labor and part transactions reload the last few days, which picks up late-posted and corrected rows without duplicates.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <p>The sample data has a handful of realistic problems planted in it. The reports surface them without being told where they are:</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Report</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td>On-time delivery</td><td>92 to 94% until summer, down to 70% in August, recovered by October. The short-staffed weld cell is the common thread.</td></tr>
+        <tr><td>Labor efficiency</td><td>Weld is the one resource group under 90%. A new welder's learning curve is visible by employee.</td></tr>
+        <tr><td>Job cost variance</td><td>Jobs ran 6% over estimate, two thirds of it material price: steel rose and standards were never updated, so 16 parts are flagged to update their standard cost.</td></tr>
+        <tr><td>WIP aging</td><td>40 open jobs, about $54K of WIP. Four jobs worth $4.3K have had no labor in over 60 days.</td></tr>
+        <tr><td>Inventory turns</td><td>About 15.6 turns a year, with $15.6K of slow stock flagged by part.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The full demo runs in about three seconds against the local mock server. 40 tests cover paging, retries, auth failures, filter parsing, full and incremental loads, and the report numbers themselves, which are recomputed independently in Python and compared.</p>

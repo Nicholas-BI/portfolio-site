@@ -1,0 +1,51 @@
+    <p class="note">All data in this project is fictional. "Ridgeline Industrial Supply" is a made-up distributor, and every company, person, part and dollar figure is generated from a fixed random seed.</p>
+
+    <h2>The problem</h2>
+    <p>A distributor keeps orders, invoices and customers in its ERP, and sales reps keep companies and deals in a CRM. The two never quite agree:</p>
+    <ul>
+      <li>The same customer exists in both systems, but the CRM record is missing its ERP ID, carries a typo'd one, or was created twice.</li>
+      <li>The CRM says one rep owns an account while the ERP pays commission to another.</li>
+      <li>A deal is marked won in the CRM, but the order never reached the ERP, or it was entered at a different amount.</li>
+      <li>Exports have their own problems: repeated rows, mixed date formats, "OH" next to "Ohio", and fields that go blank between one extract and the next.</li>
+    </ul>
+    <p>Reports built straight on that data are wrong in ways nobody notices until a commission check or a forecast is off.</p>
+
+    <h2>Approach</h2>
+    <p>Python runs plain SQL files in DuckDB, in layers that each read only from the layer before:</p>
+    <ol class="steps">
+      <li><strong>Stage</strong>Load every file as text, so a bad value can't crash the load or be silently coerced.</li>
+      <li><strong>Clean</strong>Types, both date formats, state codes, duplicate removal, and recovery of blanked addresses from the prior snapshot.</li>
+      <li><strong>Match</strong>CRM companies to ERP customers in tiers: stored ID, exact name and state, then near-identical name in the same city.</li>
+      <li><strong>Marts</strong>Monthly sales, customer reconciliation, commission and deal reconciliation, as Parquet and CSV.</li>
+      <li><strong>Check</strong>16 rules. Guard rules stop the run before export if keys break or totals don't tie out.</li>
+    </ol>
+    <p>Rows the pipeline can't use go to a quarantine table and are counted in the tie-out, so totals always explain themselves. Every match records how it was made and how confident it is, so a reviewer can trust strong matches and spot-check weak ones.</p>
+
+    <h2>Results</h2>
+    <p>The data generator plants known defects and writes an answer key. The tests prove each rule finds exactly those records, no more and no fewer.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Check</th><th class="num">Planted</th><th class="num">Found</th></tr></thead>
+      <tbody>
+        <tr><td>Repeated order lines</td><td class="num">15</td><td class="num">15</td></tr>
+        <tr><td>Buying customer missing from CRM</td><td class="num">6</td><td class="num">6</td></tr>
+        <tr><td>CRM owner differs from ERP rep</td><td class="num">5</td><td class="num">5</td></tr>
+        <tr><td>Won deal amount differs from order</td><td class="num">5</td><td class="num">5</td></tr>
+        <tr><td>Won deal with no order</td><td class="num">4</td><td class="num">4</td></tr>
+        <tr><td>Address blanked in latest extract</td><td class="num">4</td><td class="num">4</td></tr>
+        <tr><td>ERP rep code not in CRM roster</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td>Duplicate CRM companies</td><td class="num">3</td><td class="num">3</td></tr>
+        <tr><td>CRM ERP ID points to no customer</td><td class="num">2</td><td class="num">2</td></tr>
+        <tr><td>Invoice lines with no order</td><td class="num">2</td><td class="num">2</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The full run takes about a second, and 34 automated tests cover the checks, the cleaning rules and the guards. In the sample, 110 of 140 customers match cleanly, and about $36,000 of $95,000 in yearly commission is flagged for review or held until a rep or owner conflict is fixed.</p>
+
+    <h2>Design choices</h2>
+    <ul>
+      <li><strong>SQL for the logic, Python for the plumbing.</strong> Anyone who reads SQL can review every business rule.</li>
+      <li><strong>Hard stops only where numbers would be wrong.</strong> Source-system mess is reported, not blocking; broken keys or totals that don't tie out stop the publish.</li>
+      <li><strong>Snapshots of master data.</strong> Keeping dated customer extracts makes it possible to notice when data disappears and to put it back.</li>
+      <li><strong>Commission rules in one place.</strong> Conflicts don't block a payout run; they set a status so someone reviews them.</li>
+    </ul>

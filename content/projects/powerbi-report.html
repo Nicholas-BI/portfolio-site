@@ -1,0 +1,44 @@
+    <p class="note">All data in this project is fictional. The CSVs come from the <a href="erp-crm-pipeline.html">ERP and CRM reconciliation pipeline</a>, built on a made-up distributor.</p>
+
+    <h2>The problem</h2>
+    <p>Sales leaders want one view of revenue, margin, customers and commission they don't have to reconcile by hand. Reps should see only their own numbers, and payroll needs to know which commission is safe to pay.</p>
+
+    <h2>Approach</h2>
+    <p>A star schema with two fact tables at different grains, invoice lines and sales orders, sharing four conformed dimensions: date, customer, product and sales rep. All relationships are single-direction, many-to-one. Keys and helper columns are hidden, implicit measures are off, and every measure has a description and a display folder, so the field list reads like a product, not a database.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>Report page</th><th>What a sales manager gets from it</th></tr></thead>
+      <tbody>
+        <tr><td>Executive overview</td><td>Revenue YTD against the same days last year, rolling 12-month gross profit and margin, customers at risk, booked against invoiced</td></tr>
+        <tr><td>Trends and margin</td><td>Rolling 12-month revenue and profit, monthly against rolling margin, book-to-bill and a 3-month average</td></tr>
+        <tr><td>Customers</td><td>Active customers, top-10 concentration, revenue by state, a ranked table with YTD change, margin and days since last order</td></tr>
+        <tr><td>Rep commission</td><td>Commission YTD, ready to pay against on hold, clawback from credit memos, and a rep scorecard</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>DAX highlights</h2>
+    <ul>
+      <li><strong>Honest year over year.</strong> The data stops on Nov 30, so last year to date stops on Nov 30 too. Otherwise every YTD comparison late in the year looks like a decline.</li>
+      <li><strong>Rolling 12 months that never show a partial year.</strong> They end at the last sale and stay blank until a full 12 months exist.</li>
+      <li><strong>Customers at risk.</strong> Bought in the last 12 months but not the last 90 days, using set logic.</li>
+      <li><strong>Commission at the right grain.</strong> Each rep has their own rate, so commission is summed rep by rep, not a total times an average rate. Credit memos claw back commission, and pay is split into ready and on hold by whether the rep matches the CRM roster.</li>
+    </ul>
+    <pre><code>Revenue PYTD =
+VAR LastSale = [Last Sale Date]
+VAR LastSalePriorYear = EDATE ( LastSale, -12 )
+RETURN
+    CALCULATE (
+        [Revenue],
+        DATESYTD ( SAMEPERIODLASTYEAR ( 'Date'[Date] ) ),
+        'Date'[Date] &lt;= LastSalePriorYear
+    )</code></pre>
+
+    <h2>Row-level security</h2>
+    <ul>
+      <li><strong>Sales Rep (own data):</strong> each rep sees only their own sales and orders, matched on their sign-in.</li>
+      <li><strong>Great Lakes Region:</strong> a regional manager's view.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <p>Every report file is validated against Microsoft's published PBIR schemas, every field a visual uses is checked to exist in the model, and the model loads cleanly in Microsoft's own TMDL reader. The headline numbers are worked out independently from the CSVs with DuckDB, so the report cards can be checked against them after a refresh.</p>

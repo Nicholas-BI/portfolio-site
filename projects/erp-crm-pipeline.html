@@ -5,31 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERP and CRM reconciliation pipeline · Nicholas Kimber</title>
 <meta name="description" content="A working pipeline that reconciles ERP and CRM data and publishes sales, reconciliation and commission tables, with tested data-quality rules.">
+<meta name="author" content="Nicholas Kimber">
+<link rel="canonical" href="https://nicholas-bi.github.io/portfolio-site/projects/erp-crm-pipeline.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nicholas Kimber">
+<meta property="og:title" content="ERP and CRM reconciliation pipeline · Nicholas Kimber">
+<meta property="og:description" content="A working pipeline that reconciles ERP and CRM data and publishes sales, reconciliation and commission tables, with tested data-quality rules.">
+<meta property="og:url" content="https://nicholas-bi.github.io/portfolio-site/projects/erp-crm-pipeline.html">
+<meta property="og:image" content="https://nicholas-bi.github.io/portfolio-site/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#00704a">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <link rel="stylesheet" href="../css/site.css">
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="../index.html">Nicholas Kimber</a>
+    <a class="brand" href="../index.html"><span class="mark" aria-hidden="true">NK</span>Nicholas Kimber</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="../index.html#projects">Projects</a></li>
-        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
         <li><a href="../index.html#experience">Experience</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
+        <li><a class="nav-cta" href="../resume.pdf">Resume</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
 <section class="phead">
   <div class="wrap">
     <a class="crumb" href="../index.html#projects">&larr; All projects</a>
+    <p class="kicker">Project</p>
     <h1>ERP and CRM reconciliation pipeline</h1>
     <p class="intro">A small, working pipeline that pulls sales data out of an ERP and a CRM, finds where the two disagree, and builds reporting that sales and finance can trust.</p>
     <dl class="facts">
@@ -37,15 +53,24 @@
       <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
       <div><dt>Status</dt><dd>Code and sample data complete</dd></div>
     </dl>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Nicholas-BI/erp-crm-reconciliation-pipeline"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>View the code on GitHub</a>
+    </div>
   </div>
+</section>
+
+<section class="glance" aria-label="At a glance">
+  <div class="wrap"><ul><li><span class="n">16</span><span class="l">data-quality rules</span></li><li><span class="n">34</span><span class="l">automated tests</span></li><li><span class="n">10 of 10</span><span class="l">planted defect types caught exactly</span></li><li><span class="n">~1 s</span><span class="l">for a full run</span></li></ul></div>
 </section>
 
 <article class="case">
   <div class="wrap">
     <div class="shots">
-      <figure class="shot"><img src="../img/pipeline-dq-report.png" alt="Data-quality report produced by the pipeline" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>The data-quality report the pipeline writes after each run.</figcaption></figure>
+      <figure class="shot">
+        <a href="../img/pipeline-dq-report.png" aria-label="Open full-size image: The data-quality report the pipeline writes after each run."><img src="../img/web/pipeline-dq-report.webp" alt="Data-quality report produced by the pipeline" width="1600" height="1000" decoding="async" fetchpriority="high"></a>
+        <figcaption>The data-quality report the pipeline writes after each run.</figcaption>
+      </figure>
     </div>
-
     <p class="note">All data in this project is fictional. "Ridgeline Industrial Supply" is a made-up distributor, and every company, person, part and dollar figure is generated from a fixed random seed.</p>
 
     <h2>The problem</h2>
@@ -102,15 +127,24 @@
     <p>Repository: <a href="https://github.com/Nicholas-BI/erp-crm-reconciliation-pipeline">erp-crm-reconciliation-pipeline on GitHub</a></p>
     <pre><code>python -m pip install -r requirements.txt
 make all   # generate data, run the pipeline, run the 34 tests</code></pre>
-
+    <nav class="pager" aria-label="More projects"><span></span><a class="next" href="powerbi-report.html"><span>Next</span>Power BI sales and commission report</a></nav>
   </div>
 </article>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Nicholas Kimber · Greater Cleveland, OH</span>
-    <span>All project data on this site is fictional or described in general terms.</span>
+    <div>
+      <strong>Nicholas Kimber</strong>
+      <span>Systems Analyst · Power BI Developer · Greater Cleveland, OH</span>
+    </div>
+    <ul class="foot-links">
+      <li><a href="mailto:nicholasscottkimber@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/nicholas-kimber-12b73a276">LinkedIn</a></li>
+      <li><a href="https://github.com/Nicholas-BI">GitHub</a></li>
+      <li><a href="../resume.pdf">Resume</a></li>
+    </ul>
+    <p class="fine">All project data on this site is fictional or described in general terms. © 2026 Nicholas Kimber.</p>
   </div>
 </footer>
 
