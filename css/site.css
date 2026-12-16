@@ -50,7 +50,8 @@ nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0;displa
 nav a:hover{color:var(--brand-ink)}
 nav a.nav-cta{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:500}
 nav a.nav-cta:hover{border-color:var(--brand-ink)}
-@media(max-width:560px){nav li:nth-child(2),nav li:nth-child(3){display:none}}
+@media(max-width:560px){nav li:nth-child(2),nav li:nth-child(3){display:none}header.top .wrap{flex-wrap:nowrap;gap:12px}nav ul{flex-wrap:nowrap;gap:14px}nav a{font-size:14.5px}}
+@media(max-width:430px){.brand .name{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--brand);transition:transform .15s,box-shadow .15s,background .15s}
@@ -69,7 +70,7 @@ nav a.nav-cta:hover{border-color:var(--brand-ink)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--brand-ink);background:var(--mist);border:1px solid var(--line);padding:5px 12px;border-radius:999px;margin-bottom:20px}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--brand-bright);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-bright) 25%,transparent)}
 .hero .lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
-.social{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
+ul.social{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px}
 .social a{display:inline-flex;align-items:center;gap:7px;color:var(--soft);text-decoration:none;font-size:15px;padding:6px 0}
 .social a:hover{color:var(--brand-ink)}
 .social svg{width:18px;height:18px}
@@ -147,7 +148,7 @@ ul.tags li{font-size:13px;background:var(--mist);color:var(--ink);border-radius:
 .cert span{color:var(--soft);font-size:14.5px}
 
 /* Timeline */
-.timeline{margin-top:24px}
+ol.timeline{margin-top:24px}
 .timeline li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
 .timeline li:first-child{border-top:0}
 .timeline .when{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums}

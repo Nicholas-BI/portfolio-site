@@ -158,7 +158,7 @@ def header(prefix, home=False):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">NK</span>{NAME}</a>
+    <a class="brand" href="{prefix}index.html"><span class="mark" aria-hidden="true">NK</span><span class="name">{NAME}</span></a>
     <nav aria-label="Main">
       <ul>
         <li><a href="{base}#projects">Projects</a></li>
