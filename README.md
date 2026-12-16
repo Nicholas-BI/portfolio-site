@@ -28,6 +28,7 @@ projects/*.html          one page per project (generated)
 content/projects/*.html  the written body of each project page (edit these)
 tools/build.py           project list, page templates and site text; writes the HTML above
 tools/images.py          makes web-sized WebP screenshots in img/web/ and img/social-card.png
+tools/resume.py          builds resume.pdf (needs reportlab)
 css/site.css             all styles (light and dark mode, print)
 img/                     full-size project screenshots
 resume.pdf               resume, linked from the header and contact section
@@ -40,6 +41,7 @@ To change the site:
 ```
 python3 tools/images.py   # only after adding or replacing a screenshot (needs Pillow)
 python3 tools/build.py    # after any change to tools/build.py or content/
+python3 tools/resume.py   # after editing the resume text in tools/resume.py
 ```
 
 ## Content rules

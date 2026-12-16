@@ -111,12 +111,12 @@ PROJECTS = [
         slug="backlog-reduction",
         kind="case",
         title="Cutting late backlog by 26%",
-        card="Process improvements with the production team, plus sharper scheduling and prioritization, cut late backlog in one year.",
+        card="Process improvements with the production team, plus clearer prioritization of late work, cut late backlog in one year.",
         metric=("26%", "less late backlog, year over year"),
-        tags=["Kaizen", "Lean", "Scheduling"],
-        desc="Case study: reducing late backlog 26% year over year in manufacturing through process improvements, scheduling and prioritization.",
-        lede="Late backlog fell 26% year over year in a manufacturing operation, through process improvements with the production team and better scheduling and prioritization.",
-        tools="Kaizen, Lean, Six Sigma, production scheduling",
+        tags=["Kaizen", "Lean", "Six Sigma"],
+        desc="Case study: reducing late backlog 26% year over year in manufacturing through process improvements and clearer prioritization.",
+        lede="Late backlog fell 26% year over year in a manufacturing operation, through process improvements with the production team and clearer prioritization of late work.",
+        tools="Kaizen, Lean, Six Sigma",
         role="Production coordinator",
         status="Completed, Luxium Solutions, 2022 to 2023",
         glance=[("26%", "less late backlog, year over year")],
@@ -253,7 +253,7 @@ def build_index():
     <div class="hero-text">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open to hybrid and remote roles</p>
       <h1>Turning messy ERP and CRM data into reporting people trust.</h1>
-      <p class="lede">Systems analyst and Power BI developer in Greater Cleveland, building data platforms, integrations and reports for manufacturing and distribution. Fifteen years on the shop floor and in production planning came first, so the people who use these reports are familiar faces.</p>
+      <p class="lede">Systems analyst and Power BI developer in Greater Cleveland, building data platforms, integrations and reports for manufacturing and distribution. Fifteen years in manufacturing came first, from the shop floor to production coordination, so the people who use these reports are familiar faces.</p>
       <div class="cta">
         <a class="btn primary" href="#projects">See the projects</a>
         <a class="btn ghost" href="resume.pdf">{ICON_DOC}Resume (PDF)</a>
@@ -309,7 +309,7 @@ def build_index():
     <ul class="stats">
       <li><span class="n">15 yrs</span><span class="l">in manufacturing operations before moving into systems</span></li>
       <li><span class="n">~$10K</span><span class="l">a year in vendor costs removed by rebuilding an ERP/CRM integration</span></li>
-      <li><span class="n">~$30K</span><span class="l">a year in reporting services retired after a Power BI rebuild</span></li>
+      <li><span class="n">~$35K</span><span class="l">a year in reporting services retired after a Power BI rebuild</span></li>
       <li><span class="n">26%</span><span class="l">less late backlog, year over year, as a production coordinator</span></li>
     </ul>
   </div>
@@ -339,7 +339,7 @@ def build_index():
     <div>
       <p class="kicker">About</p>
       <h2 id="about-h">From the shop floor to the data behind it</h2>
-      <p>Started as a CNC operator, grew into coordinating a 20-person operations team, and moved through production planning into building the reports those teams needed. Now a systems analyst who owns the data platform connecting the company's ERP and CRM, builds and maintains its Power BI reporting, and serves as HubSpot Super Admin.</p>
+      <p>Started as a CNC operator, grew into coordinating a 20-person operations team, then worked as a production coordinator on process improvement and cross-department projects before building the reports those teams needed. Now a systems analyst who owns the data platform connecting the company's ERP and CRM, builds and maintains its Power BI reporting, and serves as HubSpot Super Admin.</p>
       <p>Outside work: designed and built a complete turn-based RPG in Godot as a solo developer, playable from new game to credits.</p>
     </div>
     <ol class="principles" aria-label="How the work gets done">
@@ -369,7 +369,7 @@ def build_index():
       </div>
       <div>
         <h3>Process improvement</h3>
-        {tags(["Lean", "Six Sigma", "Production planning", "Scheduling"])}
+        {tags(["Lean", "Six Sigma", "Kaizen", "Cross-department projects"])}
       </div>
     </div>
     <div class="certs" id="certifications">
@@ -386,7 +386,7 @@ def build_index():
     <h2 id="exp-h">Experience</h2>
     <ol class="timeline">
       <li><div class="when">Jul 2025 to now</div><div class="what"><strong>Systems Analyst</strong><span>Kaufman Container, Cleveland, OH. Data platform, ERP/CRM integration, Power BI reporting, HubSpot administration.</span></div></li>
-      <li><div class="when">Jun 2023 to Jul 2025</div><div class="what"><strong>Senior Production Coordinator</strong><span>Kaufman Container. Production planning and the first Power BI reports for operations.</span></div></li>
+      <li><div class="when">Jun 2023 to Jul 2025</div><div class="what"><strong>Senior Production Coordinator</strong><span>Kaufman Container. Small and medium production projects, some alone and some leading a group, with sales, warehouse, art and other departments, plus the first Power BI reports for operations.</span></div></li>
       <li><div class="when">Mar 2022 to Apr 2023</div><div class="what"><strong>Production Coordinator</strong><span>Luxium Solutions (formerly Saint-Gobain), Hiram, OH. Late backlog down 26% year over year.</span></div></li>
       <li><div class="when">Jun 2011 to Sep 2021</div><div class="what"><strong>Team Coordinator and Primary Operator</strong><span>Swagelok Company, Solon, OH. From CNC operator to coordinating a 20-person team.</span></div></li>
     </ol>
